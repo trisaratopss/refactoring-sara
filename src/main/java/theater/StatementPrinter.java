@@ -31,8 +31,6 @@ public class StatementPrinter {
 
         for (Performance performance : invoice.getPerformances()) {
 
-            final int rslt = getThisAmount(performance);
-
             // add volume credits
             volumeCredits += Math.max(performance.getAudience() - Constants.BASE_VOLUME_CREDIT_THRESHOLD, 0);
             // add extra credit for every five comedy attendees
@@ -43,8 +41,8 @@ public class StatementPrinter {
             // print line for this order
             result.append(String.format(
                     "  %s: %s (%s seats)%n", plays.get(performance.getPlayID()).getName(), frmt.format(
-                            rslt / Constants.PERCENT_FACTOR), performance.getAudience()));
-            totalAmount += rslt;
+                            getThisAmount(performance) / Constants.PERCENT_FACTOR), performance.getAudience()));
+            totalAmount += getThisAmount(performance);
         }
         result.append(String.format("Amount owed is %s%n", frmt.format(totalAmount / Constants.PERCENT_FACTOR)));
         result.append(String.format("You earned %s credits%n", volumeCredits));
