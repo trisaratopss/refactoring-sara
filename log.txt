@@ -1,3 +1,7 @@
+ce8f275 Task 2.1
+97b6316 refactored to only use getPlay method
+8369f46 Task 1.1
+93464b5 Task 1.2
 8952b47 Task 1.1
 2b4f164 fixed tests for the not-for-credit tasks; parameter ordering and ensuring consistent line endings.
 ff5004e adding shortcut keys for Inline Variable (Re: Piazza question)
